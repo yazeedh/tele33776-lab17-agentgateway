@@ -1,0 +1,16 @@
+{
+  "providers": {
+    "ollama": {
+      "models": {
+        "qwen3:1.7b": {
+          "name": "Qwen3 1.7B (local, made-up price)",
+          "rates": { "input": "0.40", "output": "1.20" }
+        },
+        "qwen3:4b": {
+          "name": "Qwen3 4B (local, made-up price)",
+          "rates": { "input": "1.00", "output": "3.00" }
+        }
+      }
+    }
+  }
+}

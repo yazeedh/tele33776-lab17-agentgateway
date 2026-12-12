@@ -1,0 +1,152 @@
+# yaml-language-server: $schema=https://agentgateway.dev/schema/config
+#
+# TELE33776 Lab 17 starter config: open-source agentgateway v1.7.x (standalone binary)
+# Copy this file into YOUR lab repo, then edit everything marked TODO.
+#
+# Run it with the secrets set in your shell first (never write them into this file).
+# scripts/start-gateway.sh sets SESSION_KEY and GITHUB_MCP_PAT, then runs
+#   agentgateway -f config.yaml
+#
+# NOTE: agentgateway expands environment variables written with a dollar sign ANYWHERE in this
+# file, even inside comments. Never type a dollar sign in a comment, or startup fails with
+# "environment variable not found".
+#
+# Every field in this file is from the v1.7 config schema:
+#   https://agentgateway.dev/schema/config  and  https://github.com/agentgateway/agentgateway/blob/v1.7.0/schema/config.md
+
+config:
+  # SQLite database: powers the UI Analytics, Logs and Costs pages and stores budget usage.
+  database:
+    url: sqlite://./data/agentgateway.db
+  # Process logs (stdout). json is easier to search and screenshot.
+  logging:
+    level: info
+    format: json
+  # Made-up prices for your LOCAL models (USD per 1M tokens). See costs/local-model-costs.json.
+  modelCatalog:
+  - file: ./costs/local-model-costs.json
+  # Shows who sent each request on the UI Analytics and Logs pages.
+  standardAttributes:
+    user: apiKey.user
+
+# Access logs: extra fields on every request log line, and prompt/completion capture
+# ("user prompt settings"). `full` stores prompts and completions in the database AFTER the
+# PII masking guardrails run. Use `metadata` instead to store usage and cost but no prompt text.
+frontendPolicies:
+  accessLog:
+    add:
+      user: apiKey.user
+      key_name: apiKey.name
+      cost_usd: llm.cost.total
+    database:
+      llm: full
+
+# One listener on port 4000. The LLM API, the MCP endpoint and the UI all share it:
+#   LLM API  http://localhost:4000/v1/...   (OpenAI- and Anthropic-compatible)
+#   MCP      http://localhost:4000/mcp
+#   UI       http://localhost:4000/ui
+gateways:
+  default:
+    port: 4000
+
+ui:
+  gateways: default
+
+llm:
+  gateways: default
+  policies:
+    # Virtual keys. Clients send "Authorization: Bearer <virtual key>".
+    # Store ONLY the SHA-256 hash of each key here, never the raw key:
+    # scripts/hash-key.sh prints the sha256 hash of a key.
+    apiKey:
+      mode: strict
+      keys:
+      - keyHash: sha256:TODO_REPLACE_WITH_HASH_OF_CLAUDE_KEY
+        metadata:
+          name: claude-code          # budgets require metadata.name
+          user: TODO_your_student_id
+        allowedModels: ["fast", "smart"]
+        budgets:
+        - name: daily-usd
+          limit:
+            unit: USD                # priced with your made-up model costs
+            amount: 0.25
+          window:
+            rolling: 24h
+          onBudgetExceeded: Block
+      - keyHash: sha256:TODO_REPLACE_WITH_HASH_OF_PI_KEY
+        metadata:
+          name: pi
+          user: TODO_your_student_id
+        allowedModels: ["fast", "smart"]
+        budgets:
+        - name: daily-tokens
+          limit:
+            unit: Tokens
+            amount: 500000
+          window:
+            rolling: 24h
+          onBudgetExceeded: Block
+
+    # PII protection: mask before the model sees the prompt, and mask the answer on the way back.
+    guardrails:
+      request:
+      - regex:
+          action: mask
+          rules:
+          - builtin: creditCard
+          - builtin: ssn
+          - builtin: email
+          - builtin: phoneNumber
+      response:
+      - regex:
+          action: mask
+          rules:
+          - builtin: creditCard
+          - builtin: ssn
+          - builtin: email
+          - builtin: phoneNumber
+
+  # Two models that your harness can choose between. `name` is what the client asks for;
+  # `params.model` is the Ollama model tag that actually runs.
+  models:
+  - name: fast
+    provider: ollama
+    params:
+      model: qwen3:1.7b              # TODO: your small model
+    defaults:                        # "prompt settings": used only when the client leaves them out
+      temperature: 0.2
+      max_tokens: 1024
+  - name: smart
+    provider: ollama
+    params:
+      model: qwen3:4b                # TODO: your larger model
+    defaults:
+      temperature: 0.2
+      max_tokens: 2048
+
+mcp:
+  gateways: default
+  policies:
+    # The harness authenticates to the gateway with its own virtual key...
+    apiKey:
+      mode: strict
+      keys:
+      - keyHash: sha256:TODO_REPLACE_WITH_HASH_OF_MCP_KEY
+        metadata:
+          name: mcp-client
+          user: TODO_your_student_id
+    # ...and the gateway, not the harness, holds the GitHub token.
+    backendAuth:
+      key:
+        value: $GITHUB_MCP_PAT
+  targets:
+  - name: github
+    mcp:
+      host: https://api.githubcopilot.com/mcp/
+    policies:
+      # Only expose the GitHub toolsets this lab needs. Fewer tools = smaller prompts, which
+      # small local models handle much better (and less attack surface).
+      requestHeaderModifier:
+        set:
+          X-MCP-Toolsets: "repos,issues,pull_requests"

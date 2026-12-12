@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "github": {
+      "url": "http://localhost:4000/mcp",
+      "headers": { "Authorization": "Bearer ${AGW_MCP_KEY}" },
+      "description": "GitHub tools for my Lab 17 repo, through agentgateway"
+    }
+  }
+}

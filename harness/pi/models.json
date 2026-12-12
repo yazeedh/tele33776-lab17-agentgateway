@@ -1,0 +1,15 @@
+{
+  "$schema": "https://pi.dev/schemas/models.schema.json",
+  "providers": {
+    "agentgateway": {
+      "name": "agentgateway (local Ollama)",
+      "baseUrl": "http://localhost:4000/v1",
+      "api": "openai-completions",
+      "apiKey": "$AGW_PI_KEY",
+      "models": [
+        { "id": "fast", "name": "fast (small local model via agentgateway)", "contextWindow": 32768 },
+        { "id": "smart", "name": "smart (larger local model via agentgateway)", "contextWindow": 32768 }
+      ]
+    }
+  }
+}
