@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=https://agentgateway.dev/schema/config
+# yaml-language-server: schema=https://agentgateway.dev/schema/config
 #
 # TELE33776 Lab 17 starter config: open-source agentgateway v1.7.x (standalone binary)
 # Copy this file into YOUR lab repo, then edit everything marked TODO.
@@ -61,10 +61,11 @@ llm:
     apiKey:
       mode: strict
       keys:
-      - keyHash: sha256:TODO_REPLACE_WITH_HASH_OF_CLAUDE_KEY
+      - keyHash: sha256:6f24951f6e836247492a40de3154ea4af221a89752e8b4e529d95dddd7ef28e0
+
         metadata:
           name: claude-code          # budgets require metadata.name
-          user: TODO_your_student_id
+          user: 991561271
         allowedModels: ["fast", "smart"]
         budgets:
         - name: daily-usd
@@ -74,10 +75,11 @@ llm:
           window:
             rolling: 24h
           onBudgetExceeded: Block
-      - keyHash: sha256:TODO_REPLACE_WITH_HASH_OF_PI_KEY
+      - keyHash: sha256:b1867e89640b42881c822038be8ae780c427daa696491e38dc40d9c2a4585fac
+
         metadata:
           name: pi
-          user: TODO_your_student_id
+          user: 991561271
         allowedModels: ["fast", "smart"]
         budgets:
         - name: daily-tokens
@@ -132,10 +134,11 @@ mcp:
     apiKey:
       mode: strict
       keys:
-      - keyHash: sha256:TODO_REPLACE_WITH_HASH_OF_MCP_KEY
+      - keyHash: sha256:098391a0c49fc31fafa987478226ba783529ccb88892d80480c4a42931fd2d51
+
         metadata:
           name: mcp-client
-          user: TODO_your_student_id
+          user: 991561271
     # ...and the gateway, not the harness, holds the GitHub token.
     backendAuth:
       key:
