@@ -1,0 +1,1 @@
+Claude Code and Pi send requests with virtual keys to agentgateway on port 4000. The gateway masks personal data, enforces budgets, logs every request, and forwards model calls to Ollama on port 11434. For MCP, the gateway holds the GitHub token and forwards tool calls to the GitHub remote MCP server.
