@@ -182,7 +182,7 @@ I did not edit the issue body or docs/ARCHITECTURE.md by hand after the agent cr
 
 *Fig 17.15a: PR #1 from `docs/architecture` into `main`, authored by my account because the gateway attaches my token.*
 
-![Fig 17.15b: files changed in pull request #1](screenshots/fig17-15b-github-files.png)
+![Fig 17.15b: files changed in pull request #1](screenshots/fig17-15b-github-pr.png)
 
 *Fig 17.15b: the Files changed tab shows the `docs/ARCHITECTURE.md` content the agent wrote.*
 
