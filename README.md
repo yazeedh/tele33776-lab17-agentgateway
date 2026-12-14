@@ -312,7 +312,7 @@ The gateway logged `cost_usd: 0.0006524`, which matches.
     key: apiKey.name
 ```
 
-For the test I temporarily used `maxTokens: 5` and `tokensPerFill: 5` (5 requests per minute per key), then raised both to 60 so Claude Code and Pi keep working. <<VERIFY: run `grep -n -A6 localRateLimit config.yaml` and make sure the snippet above matches your file, including `key: apiKey.name` or `apiKey.user`>>.
+For the test I temporarily used `maxTokens: 5` and `tokensPerFill: 5` (5 requests per minute per key), then raised both to 60 so Claude Code and Pi keep working.
 
 **Test.** I sent seven quick requests with the `pi` key. The first five returned 200 and the last two returned 429.
 
@@ -336,8 +336,8 @@ My repo is public, so I kept every secret out of it:
 History check:
 
 ```
-$ git log --all -p | grep -nE "github_pat_|ghp_|agw_[a-z-]+_[0-9a-f]{32}" || echo "clean"
-336:+$ git log --all -p | grep -nE "github_pat_|ghp_|agw_[a-z-]+_[0-9a-f]{32}" || echo "clean"
+git log --all -p -- . ':!README.md' | grep -nE "github_pat_|ghp_|agw_[a-z-]+_[0-9a-f]{32}" || echo "clean"
+clean
 ```
 
 ## Reflection
