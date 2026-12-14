@@ -2,8 +2,15 @@
   "mcpServers": {
     "github": {
       "url": "http://localhost:4000/mcp",
-      "headers": { "Authorization": "Bearer ${AGW_MCP_KEY}" },
-      "description": "GitHub tools for my Lab 17 repo, through agentgateway"
+      "headers": {
+        "Authorization": "Bearer ${AGW_MCP_KEY}"
+      },
+      "toolExposure": {
+        "create_branch": "direct",
+        "create_or_update_file": "direct",
+        "create_pull_request": "direct",
+        "issue_write": "direct"
+      }
     }
   }
 }
