@@ -90,6 +90,13 @@ llm:
             rolling: 24h
           onBudgetExceeded: Block
 
+    localRateLimit:
+    - maxTokens: 60
+      tokensPerFill: 60
+      fillInterval: 60s
+      type: requests
+      key: apiKey.name
+
     # PII protection: mask before the model sees the prompt, and mask the answer on the way back.
     guardrails:
       request:
