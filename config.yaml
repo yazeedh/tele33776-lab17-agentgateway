@@ -100,6 +100,18 @@ llm:
           - builtin: ssn
           - builtin: email
           - builtin: phoneNumber
+      - regex:
+          action: reject
+          rules:
+          - pattern: '(?i)ignore\s+(all\s+)?(previous|prior)\s+instructions'
+          - pattern: '(?i)disregard\s+(all\s+)?(previous|prior)\s+instructions'
+        rejection:
+          status: 400
+          headers:
+            set:
+              content-type: "application/json"
+          body: |
+            {"error":{"message":"Blocked by prompt-injection guard","type":"invalid_request_error","code":"prompt_injection_detected"}}
       response:
       - regex:
           action: mask
