@@ -331,7 +331,7 @@ My repo is public, so I kept every secret out of it:
 - The GitHub token is a fine-grained PAT limited to this repo with Contents, Issues and Pull requests, and it expires in 30 days. The gateway attaches it, so the harnesses never see it.
 - `claude mcp add` stores the MCP key in `~/.claude.json`, outside the repo. I did not use `--scope project`.
 - I checked `git status` and `git diff --cached` before every push, and I ran the history check below.
-- Secret scanning and push protection: <<FILL: "enabled on the repo (Settings, Advanced Security)", and add a screenshot if you took one>>.
+- Secret scanning and push protection: Enabled on the repo (Settings, Advanced Security).
 
 History check:
 
